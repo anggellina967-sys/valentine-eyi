@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Eyiii 💙</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#cceeff,#ffd6f6);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:30px 20px;
+  box-sizing:border-box;
+  animation:fade 0.6s ease-in-out;
+}
+
+.page.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#6ec6ff,#ff9edb);
+  color:white;
+  font-size:16px;
+  margin:15px 5px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+input{
+  padding:10px;
+  border-radius:15px;
+  border:1px solid #ddd;
+  text-align:center;
+  font-size:16px;
+}
+
+.photo{
+  background:white;
+  padding:15px;
+  border-radius:20px;
+  margin:25px auto;
+  width:90%;
+  max-width:350px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.photo img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* HEART */
+.heart{
+  position:fixed;
+  top:-10px;
+  color:#ff4d88;
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h2>Do you want to open it? 💌</h2>
+  <button onclick="goPage2()">Open it 💕</button>
+</div>
+
+<!-- PAGE 2 PASSWORD -->
+<div class="page" id="page2">
+  <h2>Answer this first 💭</h2>
+  <p>7 + 7 = ?</p>
+  <input type="password" id="passInput">
+  <br>
+  <button onclick="checkPass()">Enter</button>
+</div>
+
+<!-- PAGE 3 MEMORIES -->
+<div class="page" id="page3">
+  <h1>Our Memories 💙</h1>
+
+  <div class="photo">
+    <img src="foto1.jpg">
+    <p>Moment favorit aku 🤍</p>
+  </div>
+
+  <div class="photo">
+    <img src="foto2.jpg">
+    <p>lucu banget ya kita </p>
+  </div>
+
+  <div class="photo">
+    <img src="foto3.jpg">
+    <p>Aku sayang kamu</p>
+  </div>
+
+  <button onclick="goLove()">Klik kalau kamu sayang aku 💕</button>
+</div>
+
+<!-- PAGE 4 LOVE -->
+<div class="page" id="page4">
+  <h1>Kamu Klik 😭💙</h1>
+  <p>
+  Berarti kamu sayang aku juga kan? 🥺<br><br>
+  Aku bersyukur banget punya kamu 🤍
+  </p>
+  <button onclick="goLast()">Next 💌</button>
+</div>
+
+<!-- PAGE 5 LAST -->
+<div class="page" id="page5">
+  <h1>Happy Valentine's Day ❤️</h1>
+  <p>
+  Eyiii… 💙<br><br>
+  Terima kasih sudah hadir di hidup aku.<br>
+  Semoga kita selalu bareng ya 🥺<br><br>
+  I love you more than yesterday 🤍
+  </p>
+</div>
+
+<!-- MUSIK BEST PART (INSTRUMENTAL) -->
+<iframe id="bgMusic" width="0" height="0"
+src="https://www.youtube.com/embed/I7nxU_S3How?loop=1&playlist=I7nxU_S3How"
+allow="autoplay">
+</iframe>
+
+<script>
+
+/* NAVIGATION */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function goPage2(){ showPage("page2"); }
+
+function checkPass(){
+  let pass=document.getElementById("passInput").value;
+  if(pass=="14"){
+    showPage("page3");
+    startHearts();
+
+    // Musik autoplay setelah klik tombol (bypass autoplay block)
+    const iframe = document.getElementById("bgMusic");
+    iframe.src += "&autoplay=1";
+
+  } else {
+    alert("Jawaban salah 😝");
+  }
+}
+
+function goLove(){ showPage("page4"); }
+function goLast(){ showPage("page5"); }
+
+/* HEART EFFECT */
+function startHearts(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    heart.style.animationDuration=Math.random()*3+2+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },400);
+}
+
+</script>
+
+</body>
+</html>
